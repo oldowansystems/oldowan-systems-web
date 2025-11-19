@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Oldowan.ai — Product, Engineering, AI Delivery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #050608;
+      color: #f3f3f3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    a { color: #8eb8ff; text-decoration: none; }
+
+    header {
+      border-bottom: 1px solid #1a1d25;
+      padding: 18px 22px;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top left, #202634, #050608);
+      border: 1px solid #2b3042;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #d6daea;
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .hero {
+      padding: 60px 22px 40px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.1;
+      max-width: 650px;
+    }
+
+    .hero-sub {
+      margin-top: 16px;
+      max-width: 540px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #c3c7d5;
+    }
+
+    .sections {
+      padding: 40px 22px 80px;
+    }
+
+    .sec-title {
+      color: #a7abbb;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      border-radius: 14px;
+      border: 1px solid #222732;
+      background: radial-gradient(circle at top right, #161a25, #050608);
+      padding: 18px;
+      min-height: 140px;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.45);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card-body {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #b4b7c6;
+    }
+
+    footer {
+      border-top: 1px solid #20232e;
+      padding: 26px 22px 34px;
+      font-size: 14px;
+      color: #8f93a2;
+    }
+
+    .powered {
+      margin-top: 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.45;
+    }
+
+    @media (max-width: 560px) {
+      .hero-title { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <div class="nav">
+      <div class="logo-block">
+        <div class="logo-mark">O</div>
+        <div class="logo-text">Oldowan.ai</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="shell">
+    <div class="hero-title">
+      Software, product, and AI systems — built with clarity, speed, and intention.
+    </div>
+    <div class="hero-sub">
+      Oldowan is a small, focused engineering and product studio working at the intersection of 
+      strategy, design, and modern AI. We build fast, ship clean, and solve real problems without noise.
+    </div>
+  </div>
+</section>
+
+<section class="sections">
+  <div class="shell">
+
+    <div class="sec-title">What we do</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Product Development</div>
+        <div class="card-body">
+          From early concepts to shipped releases — requirements, scopes, roadmaps, feature design, 
+          experiments, and everything needed to move a product forward.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Software Engineering</div>
+        <div class="card-body">
+          High-quality web apps, APIs, system design, integration work, and modern AI pipelines. 
+          Clean code, clear structure, and dependable delivery.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">AI & Automation</div>
+        <div class="card-body">
+          AI tooling, workflow automation, LLM integrations, and model-assisted systems
+          designed to reduce friction and accelerate real outcomes.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Rapid Prototyping</div>
+        <div class="card-body">
+          Fast MVPs, proof-of-concept builds, and small tactical projects that help validate 
+          ideas before committing large resources.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 50px;">
+      <div class="sec-title">How we work</div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-body">
+            Low-noise, high-signal communication. Small batch work.  
+            Clear deadlines, clean handoffs, and honest conversations.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            Short decision loops.  
+            Ship early, ship often, make momentum impossible to ignore.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            Tool-first thinking.  
+            We design systems around the way people actually move — not how slides say they should.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="shell">
+    For project or collaboration inquiries: 
+    <a href="mailto:i.josh@mac.com">i.josh@mac.com</a>
+
+    <div class="powered">
+      Powered by Oldowan Systems Inc.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
