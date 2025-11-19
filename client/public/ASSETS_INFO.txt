@@ -1,0 +1,16 @@
+# Image Assets Required
+
+Place your image files in this directory (client/public/):
+
+1. oldowan-icon.png - Logo/icon for Oldowan.ai
+2. building-photo.jpg - Building or office photo
+
+These files will be accessible at:
+- http://yoursite.com/oldowan-icon.png
+- http://yoursite.com/building-photo.jpg
+
+To use them in your HTML, add:
+<img src="/oldowan-icon.png" alt="Oldowan Icon">
+<img src="/building-photo.jpg" alt="Building Photo">
+
+Current Status: Placeholder files can be added here when ready.
