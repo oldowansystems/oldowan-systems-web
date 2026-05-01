@@ -2,29 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Oldowan.ai — Product, Engineering, AI Delivery</title>
+  <title>Oldowan Systems Inc. — Systems that simplify.</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Oldowan Systems Inc. helps small businesses and teams turn messy ideas, workflows, and digital needs into clear, usable systems." />
 
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
       background: #050608;
       color: #f3f3f3;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
     }
 
     a { color: #8eb8ff; text-decoration: none; }
-
-    header {
-      border-bottom: 1px solid #1a1d25;
-      padding: 18px 22px;
-    }
+    a:hover { text-decoration: underline; }
 
     .shell {
       max-width: 1080px;
       margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 1px solid #1a1d25;
+      padding: 18px 0;
     }
 
     .nav {
@@ -40,8 +44,8 @@
     }
 
     .logo-mark {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
       overflow: hidden;
       flex-shrink: 0;
@@ -55,88 +59,194 @@
     }
 
     .logo-text {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      opacity: 0.95;
+      color: #d6daea;
     }
 
+    /* ── Hero ── */
     .hero {
-      padding: 60px 22px 40px;
+      padding: 80px 0 56px;
+      border-bottom: 1px solid #1a1d25;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #555b72;
+      margin-bottom: 20px;
     }
 
     .hero-title {
-      font-size: 40px;
+      font-size: 42px;
       font-weight: 600;
-      line-height: 1.1;
-      max-width: 650px;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      max-width: 560px;
+      color: #f3f3f3;
     }
 
     .hero-sub {
-      margin-top: 16px;
-      max-width: 540px;
-      font-size: 16px;
-      line-height: 1.6;
-      color: #c3c7d5;
+      margin-top: 20px;
+      max-width: 520px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #8d91a3;
     }
 
-    .sections {
-      padding: 40px 22px 80px;
+    /* ── Sections ── */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid #1a1d25;
     }
 
-    .sec-title {
-      color: #a7abbb;
-      font-size: 12px;
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .sec-label {
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      margin-bottom: 12px;
+      letter-spacing: 0.18em;
+      color: #555b72;
+      margin-bottom: 32px;
     }
 
+    /* ── Cards ── */
     .grid {
       display: grid;
-      gap: 22px;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     }
 
     .card {
-      border-radius: 14px;
-      border: 1px solid #222732;
-      background: radial-gradient(circle at top right, #161a25, #050608);
-      padding: 18px;
-      min-height: 140px;
-      box-shadow: 0 18px 35px rgba(0,0,0,0.45);
+      border-radius: 10px;
+      border: 1px solid #1c2030;
+      background: #0b0d14;
+      padding: 22px 20px;
+      min-height: 120px;
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 600;
+      color: #dde0ec;
       margin-bottom: 8px;
+      letter-spacing: 0.01em;
     }
 
     .card-body {
       font-size: 13px;
-      line-height: 1.55;
-      color: #b4b7c6;
+      line-height: 1.6;
+      color: #7a7f95;
     }
 
-    footer {
-      border-top: 1px solid #20232e;
-      padding: 26px 22px 34px;
-      font-size: 14px;
-      color: #8f93a2;
+    /* ── How We Work ── */
+    .steps {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin-bottom: 28px;
     }
 
-    .powered {
-      margin-top: 10px;
-      font-size: 11px;
-      text-transform: uppercase;
+    .step {
+      padding: 22px 20px;
+      border-radius: 10px;
+      border: 1px solid #1c2030;
+      background: #0b0d14;
+    }
+
+    .step-num {
+      font-size: 10px;
+      font-weight: 600;
       letter-spacing: 0.14em;
-      opacity: 0.45;
+      color: #404460;
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
 
-    @media (max-width: 560px) {
-      .hero-title { font-size: 32px; }
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #dde0ec;
+    }
+
+    .work-note {
+      font-size: 13px;
+      color: #6b6f84;
+      line-height: 1.6;
+      max-width: 480px;
+    }
+
+    /* ── Principles ── */
+    .principles {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .principles li {
+      font-size: 14px;
+      color: #9095aa;
+      padding: 14px 0;
+      border-bottom: 1px solid #13151e;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .principles li:last-child {
+      border-bottom: none;
+    }
+
+    .principles li::before {
+      content: "";
+      display: block;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #333748;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid #1a1d25;
+      padding: 32px 0 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-contact {
+      font-size: 14px;
+      color: #7a7f95;
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: #3e4257;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero { padding: 56px 0 40px; }
+      .hero-title { font-size: 30px; }
+      .hero-sub { font-size: 14px; }
+      .section { padding: 48px 0; }
+      .steps { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .steps { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -146,8 +256,10 @@
   <div class="shell">
     <div class="nav">
       <div class="logo-block">
-        <div class="logo-mark"><img src="/oldowan-icon.png" alt="Oldowan Systems Logo" /></div>
-        <div class="logo-text">Oldowan.ai</div>
+        <div class="logo-mark">
+          <img src="/oldowan-icon.png" alt="Oldowan Systems Inc." />
+        </div>
+        <div class="logo-text">Oldowan Systems</div>
       </div>
     </div>
   </div>
@@ -155,90 +267,96 @@
 
 <section class="hero">
   <div class="shell">
-    <div class="hero-title">
-      Software, product, and AI systems — built with clarity, speed, and intention.
-    </div>
+    <div class="hero-eyebrow">Oldowan Systems Inc.</div>
+    <div class="hero-title">Systems that simplify.</div>
     <div class="hero-sub">
-      Oldowan is a small, focused engineering and product studio working at the intersection of 
-      strategy, design, and modern AI. We build fast, ship clean, and solve real problems without noise.
+      Software, product, and AI support for focused teams.<br><br>
+      We help small businesses and teams turn messy ideas, workflows, and digital needs into clear, usable systems — websites, tools, MVPs, automation, and product strategy.
     </div>
   </div>
 </section>
 
-<section class="sections">
+<section class="section">
   <div class="shell">
-
-    <div class="sec-title">What we do</div>
+    <div class="sec-label">What we do</div>
     <div class="grid">
       <div class="card">
-        <div class="card-title">Product Development</div>
+        <div class="card-title">Digital Foundations</div>
         <div class="card-body">
-          From early concepts to shipped releases — requirements, scopes, roadmaps, feature design, 
-          experiments, and everything needed to move a product forward.
+          Domains, business email, websites, and launch-ready digital presence.
         </div>
       </div>
-
       <div class="card">
-        <div class="card-title">Software Engineering</div>
+        <div class="card-title">Product Strategy</div>
         <div class="card-body">
-          High-quality web apps, APIs, system design, integration work, and modern AI pipelines. 
-          Clean code, clear structure, and dependable delivery.
+          Requirements, roadmaps, workflows, prioritization, and delivery clarity.
         </div>
       </div>
-
+      <div class="card">
+        <div class="card-title">Software & MVPs</div>
+        <div class="card-body">
+          Lightweight apps, prototypes, landing pages, and internal tools.
+        </div>
+      </div>
       <div class="card">
         <div class="card-title">AI & Automation</div>
         <div class="card-body">
-          AI tooling, workflow automation, LLM integrations, and model-assisted systems
-          designed to reduce friction and accelerate real outcomes.
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Rapid Prototyping</div>
-        <div class="card-body">
-          Fast MVPs, proof-of-concept builds, and small tactical projects that help validate 
-          ideas before committing large resources.
+          Practical AI workflows that reduce friction without adding complexity.
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div style="margin-top: 50px;">
-      <div class="sec-title">How we work</div>
-      <div class="grid">
-        <div class="card">
-          <div class="card-body">
-            Low-noise, high-signal communication. Small batch work.  
-            Clear deadlines, clean handoffs, and honest conversations.
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-body">
-            Short decision loops.  
-            Ship early, ship often, make momentum impossible to ignore.
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-body">
-            Tool-first thinking.  
-            We design systems around the way people actually move — not how slides say they should.
-          </div>
-        </div>
+<section class="section">
+  <div class="shell">
+    <div class="sec-label">How we work</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Understand</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Simplify</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Build</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Handoff</div>
       </div>
     </div>
+    <div class="work-note">
+      We keep the system small, useful, and owned by the client.
+    </div>
+  </div>
+</section>
 
+<section class="section">
+  <div class="shell">
+    <div class="sec-label">Principles</div>
+    <ul class="principles">
+      <li>Simple over clever</li>
+      <li>Secure by default</li>
+      <li>Built to hand off</li>
+      <li>No unnecessary complexity</li>
+      <li>Product thinking first</li>
+    </ul>
   </div>
 </section>
 
 <footer>
   <div class="shell">
-    For project or collaboration inquiries: 
-    <a href="mailto:josh@oldowan.systems">josh@oldowan.systems</a>
-
-    <div class="powered">
-      Powered by Oldowan Systems Inc.
+    <div class="footer-inner">
+      <div class="footer-contact">
+        <a href="mailto:josh@oldowan.systems">josh@oldowan.systems</a>
+      </div>
+      <div class="footer-meta">
+        Oldowan Systems Inc. &middot; Vancouver, BC &middot; josh@oldowan.systems
+      </div>
     </div>
   </div>
 </footer>
