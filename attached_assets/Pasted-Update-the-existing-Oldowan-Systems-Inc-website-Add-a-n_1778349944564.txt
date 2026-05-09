@@ -1,0 +1,54 @@
+Update the existing Oldowan Systems Inc. website.
+
+Add a new section called Digital Foundation.
+
+Purpose:
+Provide small and micro businesses with a secure, modern digital presence—domain, professional email and a simple website—built by Oldowan Systems.
+
+Tone & Style:
+- Premium black/white aesthetic consistent with current site.
+- Clean, minimal, mobile‑first.
+- Clear spacing and confident language.
+- No clutter, no buzzwords.
+
+Section intro:
+“A secure domain, professional email and a modern website—built right and owned by you. We design a digital foundation that just works.”
+
+Features:
+- Custom domain (owned by the client).
+- Professional business email (Microsoft 365; works on Outlook, Apple Mail, iPhone).
+- Secure DNS and protection (Cloudflare).
+- 1–3 page responsive website.
+- Contact form that delivers to the client’s email.
+- Fast, reliable hosting (Replit).
+- No lock‑in; everything is portable.
+- Week 1: Domain & Email setup.
+- Week 2: Website build & launch.
+
+High‑level investment:
+- Setup cost range (indicative): CAD $1,250 – $3,500.
+- Direct ongoing costs: Domain (~$20/year) and Microsoft 365 (~$8–15/month).
+- Final pricing depends on scope and number of pages.
+
+Target business sizes (BC definitions):
+- Micro (2–4 employees): Typically home‑office or owner‑operator.
+- Small (5–12 employees): Growing small teams.
+- Emerging (13–49 employees): Larger small business or early medium.
+- Mid‑Size (50–99 employees): Upper end of BC “small business” category.
+
+Enquire button:
+- When clicked, open a sleek modal titled Start the Conversation.
+- Include fields: Name (required), Company Name, Email (required), Contact #, Website (optional), Employee Size dropdown (2–4, 5–12, 13–49, 50–99), and Message.
+- Add a quick question: “Estimated budget range?” (optional).
+- On submit, display “Thank you. Oldowan Systems will review your enquiry and respond shortly.” and route emails to i.josh@mac.com.
+
+Implementation notes:
+- Integrate anti‑spam honeypot and basic form validation.
+- Sanitize inputs and ensure accessibility.
+- Provide TODO comments for email backend (Microsoft 365 SMTP, Resend, SendGrid).
+- Keep the design consistent with existing Systems Architecture section—cards with soft borders, subtle hover transitions, and concise copy.
+
+Footer:
+Include the AI recreation disclosure as with other sections.
+
+Deliver this section as a single modular component so it can be copy‑pasted into the Replit site codebase. No pricing should appear outside the “investment” line above.

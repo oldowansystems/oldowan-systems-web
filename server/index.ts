@@ -65,7 +65,7 @@ app.use((req, res, next) => {
   // Block external script injection (e.g. Replit feedback widget) via CSP.
   // The site has no JavaScript of its own, so script-src 'none' is safe.
   app.use((_req, res, next) => {
-    res.setHeader("Content-Security-Policy", "script-src 'none'");
+    res.setHeader("Content-Security-Policy", "script-src 'self'");
     next();
   });
 
