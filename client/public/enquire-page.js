@@ -54,36 +54,26 @@
 
   function generateBrief(data, dateStr) {
     var sep = '\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500';
-    var w = 20;
+    var w = 18;
     return [
-      'CLIENT BRIEF',
-      'Generated ' + dateStr,
-      '',
+      'CLIENT BRIEF  \u00b7  ' + dateStr,
       sep,
-      '',
       'CONTACT',
-      pad('Name:', w)          + data.name,
-      pad('Company:', w)       + data.company,
-      pad('Email:', w)         + data.email,
-      pad('Employee Range:', w) + data.range,
-      pad('Contact via:', w)   + data.contactMethod,
-      '',
+      pad('Name:', w)           + data.name,
+      pad('Company:', w)        + data.company,
+      pad('Email:', w)          + data.email,
+      pad('Team size:', w)      + data.range,
+      pad('Contact via:', w)    + data.contactMethod,
       sep,
-      '',
-      'PROJECT',
-      '',
-      'Need:',
+      'PROJECT NEED',
       data.need,
-      '',
-      'Current Tools:',
-      data.tools || '(not specified)',
-      '',
-      pad('Timeline:', w) + (data.timeline || 'Not specified'),
-      pad('Budget:', w)   + data.budget,
-      '',
       sep,
-      '',
-      'Prepared for review by Oldowan Systems Inc.',
+      'CONTEXT',
+      pad('Current tools:', w)  + (data.tools || 'Not specified'),
+      pad('Timeline:', w)       + (data.timeline || 'Not specified'),
+      pad('Budget:', w)         + data.budget,
+      sep,
+      'Prepared for Oldowan Systems Inc.',
     ].join('\n');
   }
 
