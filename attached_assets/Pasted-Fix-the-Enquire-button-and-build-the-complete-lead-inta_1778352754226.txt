@@ -1,0 +1,258 @@
+Fix the Enquire button and build the complete lead intake flow for Oldowan Systems Inc.
+
+CONTEXT
+
+Oldowan Systems Inc. is a Vancouver-based systems architecture and product studio focused on digital foundations, workflow modernization, operational systems, software delivery, AI-assisted operations, and product thinking for small and mid-sized businesses. 
+
+The current homepage Enquire button is non-functional.
+
+This needs to become a premium Apple-level intake experience that feels calm, intelligent, operationally clear, and trustworthy.
+
+Do NOT overengineer.
+Keep implementation simple, maintainable, and production-ready.
+
+━━━━━━━━━━━━━━━━━━━
+PRIMARY OBJECTIVE
+━━━━━━━━━━━━━━━━━━━
+
+When a visitor clicks Enquire:
+- Navigate to /enquire
+- Display a premium intake experience
+- Collect project requirements
+- Generate a clean Client Brief
+- Allow the visitor to copy the brief or email it directly to Oldowan Systems
+
+This should feel like:
+Apple × Linear × Stripe × modern product operations.
+
+━━━━━━━━━━━━━━━━━━━
+1. FIX HOMEPAGE ENQUIRE BUTTON
+━━━━━━━━━━━━━━━━━━━
+
+The current Enquire button does nothing.
+
+Replace with a working route:
+→ /enquire
+
+Requirements:
+- Desktop + mobile compatible
+- Use existing routing framework
+- React Router → Link/useNavigate
+- Next.js → Link component
+- No href="#"
+- No dead click handlers
+- Preserve all existing homepage content
+
+━━━━━━━━━━━━━━━━━━━
+2. HOMEPAGE CLEANUP
+━━━━━━━━━━━━━━━━━━━
+
+REMOVE:
+- Public pricing
+- Investment ranges
+- Monthly pricing references
+
+KEEP:
+“Small-scale custom packages available on request.”
+
+KEEP business sizing references:
+- Micro · 2–4
+- Small · 5–12
+- Emerging · 13–49
+- Mid-Size · 50–99
+
+Maintain current dark Apple-style aesthetic.
+
+━━━━━━━━━━━━━━━━━━━
+3. CREATE /ENQUIRE PAGE
+━━━━━━━━━━━━━━━━━━━
+
+Create a dedicated route:
+/enquire
+
+Design:
+- Dark mode
+- Premium Apple-style UI
+- Black / charcoal background
+- Soft bordered cards
+- Large typography
+- Spacious layout
+- Mobile-first responsive
+- Quiet confidence
+- No startup buzzwords
+- No gradients overload
+- No marketing fluff
+
+Header:
+Start the Conversation
+
+Subheading:
+Tell us what you’re building, fixing, or improving.
+
+━━━━━━━━━━━━━━━━━━━
+4. BUILD THE FORM
+━━━━━━━━━━━━━━━━━━━
+
+FIELDS
+
+Name *
+Company *
+Email *
+Employee Range *
+Options:
+- Micro · 2–4
+- Small · 5–12
+- Emerging · 13–49
+- Mid-Size · 50–99
+
+What are you trying to build, fix, or improve? *
+(multiline textarea)
+
+Current tools or systems
+(multiline textarea)
+
+Timeline
+(short text field)
+
+Budget comfort
+(dropdown)
+- Not Sure Yet
+- <$5K
+- $5K–$15K
+- $15K–$30K
+- $30K+
+
+Preferred contact method
+(radio buttons)
+- Email
+- Phone
+- Video Call
+
+━━━━━━━━━━━━━━━━━━━
+5. VALIDATION
+━━━━━━━━━━━━━━━━━━━
+
+Required:
+- Name
+- Company
+- Email
+- Project Need textarea
+
+Requirements:
+- Proper email validation
+- Accessible labels
+- Keyboard accessible
+- Mobile-friendly
+- No console warnings/errors
+
+━━━━━━━━━━━━━━━━━━━
+6. CLIENT BRIEF GENERATION
+━━━━━━━━━━━━━━━━━━━
+
+After submit:
+Generate a premium Client Brief summary card directly on the page.
+
+The brief should contain ALL submitted values.
+
+Layout:
+- Executive summary style
+- Soft bordered card
+- Monospace-friendly formatting
+- Readable spacing
+- Copy-friendly structure
+
+Underneath add:
+- Copy Brief button
+- Email Josh button
+
+━━━━━━━━━━━━━━━━━━━
+7. COPY BRIEF FUNCTION
+━━━━━━━━━━━━━━━━━━━
+
+Copy Brief:
+- Must copy the generated Client Brief to clipboard
+- Use Clipboard API
+- Show temporary success state:
+“Copied to clipboard”
+
+Must work:
+- Desktop
+- Mobile Safari
+- Chrome
+
+━━━━━━━━━━━━━━━━━━━
+8. EMAIL FALLBACK
+━━━━━━━━━━━━━━━━━━━
+
+Do NOT fake backend email sending.
+
+Use mailto fallback only until backend exists.
+
+Recipient:
+josh@oldowan.systems
+
+Subject format:
+Oldowan Enquiry — [Company] — [Employee Range]
+
+Email body:
+Insert generated Client Brief as plain text.
+
+Requirements:
+- Proper URL encoding
+- Opens default mail app
+- Mobile compatible
+- Desktop compatible
+
+━━━━━━━━━━━━━━━━━━━
+9. FUTURE EMAIL TODO
+━━━━━━━━━━━━━━━━━━━
+
+Add clear TODO comments for:
+- Resend
+- Formspree
+- Supabase Edge Functions
+- SMTP integration
+
+Requirements:
+- No hardcoded API keys
+- No fake success responses
+- No broken async handlers
+
+━━━━━━━━━━━━━━━━━━━
+10. FOOTER
+━━━━━━━━━━━━━━━━━━━
+
+Footer must display:
+
+josh@oldowan.systems
+
+Oldowan Systems Inc. · Vancouver, BC · josh@oldowan.systems
+
+Include:
+AI Recreation Disclosure:
+“Portions of this experience may be assisted or enhanced using artificial intelligence.”
+
+━━━━━━━━━━━━━━━━━━━
+11. QUALITY BAR
+━━━━━━━━━━━━━━━━━━━
+
+Requirements:
+- No console errors
+- No dead routes
+- No dead buttons
+- Mobile-first responsive
+- Dark mode polished
+- Accessible
+- Maintainable code
+- No layout shifts
+- No unnecessary dependencies
+- Keep implementation simple
+
+BRAND PRINCIPLES
+- Simple over clever
+- Secure by default
+- Built to hand off
+- Product thinking first
+
+FINAL RESULT:
+The site should feel like a premium systems studio built by experienced product and software operators — not a generic AI agency.
