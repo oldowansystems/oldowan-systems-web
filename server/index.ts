@@ -62,13 +62,20 @@ app.use((req, res, next) => {
     throw err;
   });
 
+  // Block external script injection (e.g. Replit feedback widget) via CSP.
+  // The site has no JavaScript of its own, so script-src 'none' is safe.
+  app.use((_req, res, next) => {
+    res.setHeader("Content-Security-Policy", "script-src 'none'");
+    next();
+  });
+
   // Serve static files directly from client directory
   // This ensures client/index.html is the single source of truth
   const clientPath = path.join(__dirname, "..", "client");
   const clientPublicPath = path.join(clientPath, "public");
-  
+
   app.use(express.static(clientPublicPath));
-  
+
   app.use("*", (_req, res) => {
     res.sendFile(path.join(clientPath, "index.html"));
   });
