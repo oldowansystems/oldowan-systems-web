@@ -6,15 +6,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Digital Foundation enquiry form submission
   app.post("/api/enquire", (req, res) => {
     const {
-      name       = "",
-      company    = "",
-      email      = "",
-      phone      = "",
-      website    = "",
+      name         = "",
+      company      = "",
+      email        = "",
+      phone        = "",
+      website      = "",
       employeeSize = "",
-      budget     = "",
-      message    = "",
-      _honeypot  = "",
+      interest     = "",
+      message      = "",
+      _honeypot    = "",
     } = req.body || {};
 
     // Honeypot: silently succeed so bots don't know they were caught
@@ -41,7 +41,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       phone:        String(phone).trim().slice(0, 50),
       website:      String(website).trim().slice(0, 300),
       employeeSize: String(employeeSize).slice(0, 20),
-      budget:       String(budget).slice(0, 50),
+      interest:     String(interest).slice(0, 100),
       message:      String(message).trim().slice(0, 2000),
     };
 
@@ -50,13 +50,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     // ─── TODO: wire up one of the email backends below ──────────────
     //
+    // Recipient: i.josh@mac.com
+    //
     // Option A — Resend (simplest, recommended)
     //   npm install resend
     //   import { Resend } from "resend";
     //   const resend = new Resend(process.env.RESEND_API_KEY);
     //   await resend.emails.send({
     //     from: "Oldowan Systems <noreply@oldowan.systems>",
-    //     to:   "josh@oldowan.systems",
+    //     to:   "i.josh@mac.com",
     //     subject: `New enquiry from ${enquiry.name}`,
     //     text: Object.entries(enquiry).map(([k,v]) => `${k}: ${v}`).join("\n"),
     //   });
@@ -65,7 +67,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     //   npm install @sendgrid/mail
     //   import sgMail from "@sendgrid/mail";
     //   sgMail.setApiKey(process.env.SENDGRID_API_KEY!);
-    //   await sgMail.send({ to: "josh@oldowan.systems", from: "noreply@oldowan.systems",
+    //   await sgMail.send({ to: "i.josh@mac.com", from: "noreply@oldowan.systems",
     //     subject: `New enquiry from ${enquiry.name}`,
     //     text: Object.entries(enquiry).map(([k,v]) => `${k}: ${v}`).join("\n") });
     //
@@ -77,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     //     auth: { user: process.env.M365_USER, pass: process.env.M365_PASS },
     //   });
     //   await transporter.sendMail({
-    //     from: process.env.M365_USER, to: "josh@oldowan.systems",
+    //     from: process.env.M365_USER, to: "i.josh@mac.com",
     //     subject: `New enquiry from ${enquiry.name}`,
     //     text: Object.entries(enquiry).map(([k,v]) => `${k}: ${v}`).join("\n"),
     //   });

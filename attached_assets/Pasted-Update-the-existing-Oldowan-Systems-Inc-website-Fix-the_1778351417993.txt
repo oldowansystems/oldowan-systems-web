@@ -1,0 +1,113 @@
+Update the existing Oldowan Systems Inc. website.
+
+Fix the current Digital Foundation section.
+
+PRIMARY ISSUES TO FIX:
+1. The Enquire button currently does nothing. Make it functional.
+2. Remove all pricing from the homepage.
+3. Replace pricing with enquiry-based language.
+4. Add note: Small-scale custom packages available on request.
+
+SECTION:
+Digital Foundation
+
+Keep the current intent:
+A secure domain, professional email, and modern website — built right and owned by the client.
+
+Keep these feature blocks:
+- Custom Domain
+- Professional Email
+- Secure DNS
+- Responsive Website
+- Contact Form
+- Reliable Hosting
+- 2-Week Delivery
+- No Lock-In
+
+REMOVE FROM HOMEPAGE:
+- “INVESTMENT”
+- “CAD $1,250 – $3,500”
+- “Domain ($20/yr)”
+- “Microsoft 365 ($8–15/mo)”
+- Any visible pricing or cost language
+
+REPLACE WITH:
+Planning a small launch, local business site, or internal system?
+Small-scale custom packages are available on request.
+
+Business sizes served:
+- Micro · 2–4 employees
+- Small · 5–12 employees
+- Emerging · 13–49 employees
+- Mid-Size · 50–99 employees
+
+CTA:
+Enquire
+
+BUTTON BEHAVIOUR:
+When the Enquire button is clicked, open a clean modal form.
+Do not navigate away.
+Do not use a dead anchor.
+Do not leave href="#" without an onClick handler.
+
+MODAL TITLE:
+Start the Conversation
+
+FORM FIELDS:
+- Name required
+- Company Name optional
+- Email required
+- Contact # optional
+- Website optional
+- Employee Size dropdown:
+  - 2–4
+  - 5–12
+  - 13–49
+  - 50–99
+  - Not Sure Yet
+- Interest dropdown:
+  - Digital Foundation
+  - Systems Review
+  - Product / MVP
+  - Automation
+  - Not Sure Yet
+- Other message field
+
+SUBMIT BUTTON:
+Send Enquiry
+
+SUCCESS STATE:
+After submit, show:
+Thank you. Oldowan Systems will review your enquiry and respond shortly.
+
+EMAIL ROUTING:
+Route enquiries to:
+i.josh@mac.com
+
+If email backend is not configured:
+Create a placeholder API route with TODO comments for:
+- Microsoft 365 SMTP
+- Resend
+- SendGrid
+
+TECHNICAL REQUIREMENTS:
+- Modal must open and close properly
+- Add close X button
+- Allow ESC key to close modal
+- Allow clicking outside modal to close
+- Keep form accessible with labels
+- Add basic validation
+- Add honeypot anti-spam field
+- Sanitize inputs
+- Do not break existing layout
+- Mobile-first responsive
+- Keep current black/white premium design
+
+FOOTER DISCLOSURE:
+Keep AI Recreation Disclosure if already present.
+
+FINAL RESULT:
+Homepage should feel premium and clean.
+No pricing shown publicly.
+Enquiry button works.
+Custom packages available on request.

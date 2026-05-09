@@ -340,6 +340,14 @@
       line-height: 1.6;
     }
 
+    .df-enquiry-note {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #7a7f95;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
     .df-enquire-btn {
       background: #f3f3f3;
       color: #050608;
@@ -665,14 +673,10 @@
       <span class="df-target-pill">Mid-Size &middot; 50–99</span>
     </div>
 
-    <div class="df-investment">
-      <div class="df-investment-label">Investment</div>
-      <div class="df-investment-range">CAD $1,250 – $3,500</div>
-      <div class="df-investment-note">
-        Ongoing: Domain (~$20/yr) &middot; Microsoft 365 (~$8–15/mo)
-        &middot; Final pricing depends on scope and number of pages.
-      </div>
-    </div>
+    <p class="df-enquiry-note">
+      Planning a small launch, local business site, or internal system?
+      Small-scale custom packages are available on request.
+    </p>
 
     <button class="df-enquire-btn" onclick="openEnquireModal()">Enquire</button>
   </div>
@@ -742,22 +746,24 @@
           <label class="df-label" for="dfSize">Employee Size</label>
           <select class="df-input" id="dfSize" name="employeeSize">
             <option value="">Select</option>
-            <option value="2-4">2–4 (Micro)</option>
-            <option value="5-12">5–12 (Small)</option>
-            <option value="13-49">13–49 (Emerging)</option>
-            <option value="50-99">50–99 (Mid-Size)</option>
+            <option value="2-4">2–4</option>
+            <option value="5-12">5–12</option>
+            <option value="13-49">13–49</option>
+            <option value="50-99">50–99</option>
+            <option value="not-sure">Not Sure Yet</option>
           </select>
         </div>
       </div>
 
       <div class="df-form-group df-form-group-full">
-        <label class="df-label" for="dfBudget">Estimated budget range? (optional)</label>
-        <select class="df-input" id="dfBudget" name="budget">
-          <option value="">No preference</option>
-          <option value="under-1250">Under CAD $1,250</option>
-          <option value="1250-2500">CAD $1,250 – $2,500</option>
-          <option value="2500-3500">CAD $2,500 – $3,500</option>
-          <option value="over-3500">Over CAD $3,500</option>
+        <label class="df-label" for="dfInterest">Interest</label>
+        <select class="df-input" id="dfInterest" name="interest">
+          <option value="">Select</option>
+          <option value="digital-foundation">Digital Foundation</option>
+          <option value="systems-review">Systems Review</option>
+          <option value="product-mvp">Product / MVP</option>
+          <option value="automation">Automation</option>
+          <option value="not-sure">Not Sure Yet</option>
         </select>
       </div>
 

@@ -69,7 +69,7 @@
         phone:        document.getElementById('dfPhone').value.trim(),
         website:      document.getElementById('dfWebsite').value.trim(),
         employeeSize: document.getElementById('dfSize').value,
-        budget:       document.getElementById('dfBudget').value,
+        interest:     document.getElementById('dfInterest').value,
         message:      document.getElementById('dfMessage').value.trim(),
         _honeypot:    honeypot
       })
@@ -96,7 +96,7 @@
   });
 
   // Expose to onclick attributes in HTML
-  window.openEnquireModal  = openEnquireModal;
-  window.closeEnquireModal = closeEnquireModal;
+  window.openEnquireModal   = openEnquireModal;
+  window.closeEnquireModal  = closeEnquireModal;
   window.handleOverlayClick = handleOverlayClick;
 }());
