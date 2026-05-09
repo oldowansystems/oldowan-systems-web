@@ -50,7 +50,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     // ─── TODO: wire up one of the email backends below ──────────────
     //
-    // Recipient: i.josh@mac.com
+    // Recipient: josh@oldowan.systems
     //
     // Option A — Resend (simplest, recommended)
     //   npm install resend
@@ -58,7 +58,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     //   const resend = new Resend(process.env.RESEND_API_KEY);
     //   await resend.emails.send({
     //     from: "Oldowan Systems <noreply@oldowan.systems>",
-    //     to:   "i.josh@mac.com",
+    //     to:   "josh@oldowan.systems",
     //     subject: `New enquiry from ${enquiry.name}`,
     //     text: Object.entries(enquiry).map(([k,v]) => `${k}: ${v}`).join("\n"),
     //   });
@@ -67,7 +67,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     //   npm install @sendgrid/mail
     //   import sgMail from "@sendgrid/mail";
     //   sgMail.setApiKey(process.env.SENDGRID_API_KEY!);
-    //   await sgMail.send({ to: "i.josh@mac.com", from: "noreply@oldowan.systems",
+    //   await sgMail.send({ to: "josh@oldowan.systems", from: "noreply@oldowan.systems",
     //     subject: `New enquiry from ${enquiry.name}`,
     //     text: Object.entries(enquiry).map(([k,v]) => `${k}: ${v}`).join("\n") });
     //
@@ -79,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     //     auth: { user: process.env.M365_USER, pass: process.env.M365_PASS },
     //   });
     //   await transporter.sendMail({
-    //     from: process.env.M365_USER, to: "i.josh@mac.com",
+    //     from: process.env.M365_USER, to: "josh@oldowan.systems",
     //     subject: `New enquiry from ${enquiry.name}`,
     //     text: Object.entries(enquiry).map(([k,v]) => `${k}: ${v}`).join("\n"),
     //   });
