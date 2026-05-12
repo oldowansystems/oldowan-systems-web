@@ -66,6 +66,9 @@ app.use((req, res, next) => {
   // The site has no JavaScript of its own, so script-src 'none' is safe.
   app.use((_req, res, next) => {
     res.setHeader("Content-Security-Policy", "script-src 'self'");
+    // Override Replit's automatic X-Robots-Tag: noindex on the dev domain
+    // so search engines can index the deployed site.
+    res.setHeader("X-Robots-Tag", "index, follow");
     next();
   });
 
