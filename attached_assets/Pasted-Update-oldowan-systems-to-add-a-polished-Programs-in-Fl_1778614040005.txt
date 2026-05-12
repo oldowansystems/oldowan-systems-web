@@ -1,0 +1,68 @@
+Update oldowan.systems to add a polished “Programs in Flight” section that presents Oldowan Systems Inc. as the parent product and systems studio behind multiple initiatives.
+
+Keep the current minimalist Apple-style design language. Do not redesign the whole site. Preserve the existing homepage structure, typography, spacing, and restrained black/white visual system.
+
+Add a new homepage section after “What We Do” and before “How We Work” titled:
+
+Programs in Flight
+
+Subtitle:
+Active initiatives being shaped, tested, and built through Oldowan Systems Inc.
+
+Create three premium cards:
+
+1. Surrey Signal
+Description:
+A civic sports platform measuring public demand, identity, community participation, and expansion readiness.
+
+Tags:
+Civic Platform · Sports Intelligence · Community Data
+
+Status:
+In build
+
+2. PNW
+Description:
+Pacific Northwest civic systems work focused on regional identity, public engagement, governance ideas, and community infrastructure.
+
+Tags:
+Civic Systems · Regional Strategy · Public Engagement
+
+Status:
+Exploratory
+
+3. Talmida
+Description:
+A faith and discipleship product initiative focused on scripture learning, spiritual formation, and clean digital experience.
+
+Tags:
+Faith Tech · Bible Study · Discipleship UX
+
+Status:
+Concept / MVP
+
+Design requirements:
+- Match current Oldowan Systems visual tone
+- Use clean cards with subtle borders
+- No loud colors
+- Responsive mobile-first layout
+- Add subtle hover states
+- Keep copy humble, confident, and product-led
+- Avoid hype language
+- Avoid saying “startup portfolio”
+- Avoid pretending these are fully mature companies
+
+Navigation:
+Add “Programs” to the top navigation if navigation exists.
+Anchor it to the Programs in Flight section.
+
+Footer:
+Add Programs to footer links.
+Keep existing email and Oldowan Systems Inc. footer language.
+
+Optional:
+If there is a route structure, create /programs as a future-ready page, but do not overbuild it. Homepage section is the priority.
+
+Quality bar:
+The finished site should feel like a small premium systems company with real initiatives underway.
+Executive, restrained, credible.

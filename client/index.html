@@ -499,6 +499,115 @@
     @media (max-width: 380px) {
       .df-grid { grid-template-columns: 1fr; }
     }
+
+    /* ── Nav links ── */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      color: #555b72;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.15s;
+    }
+
+    .nav-link:hover { color: #9095aa; text-decoration: none; }
+
+    /* ── Programs in Flight ── */
+    .prog-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .prog-card {
+      border-radius: 10px;
+      border: 1px solid #1c2030;
+      background: #0b0d14;
+      padding: 24px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: border-color 0.18s;
+    }
+
+    .prog-card:hover { border-color: #2a3048; }
+
+    .prog-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .prog-card-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #dde0ec;
+      letter-spacing: -0.01em;
+    }
+
+    .prog-status {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid;
+      flex-shrink: 0;
+    }
+
+    .prog-status--build {
+      color: #4a8a6a;
+      border-color: #1e3328;
+      background: rgba(74, 138, 106, 0.07);
+    }
+
+    .prog-status--exploratory {
+      color: #8a7a4a;
+      border-color: #2e2814;
+      background: rgba(138, 122, 74, 0.07);
+    }
+
+    .prog-status--concept {
+      color: #555b72;
+      border-color: #1c2030;
+      background: rgba(85, 91, 114, 0.07);
+    }
+
+    .prog-card-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #7a7f95;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .prog-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prog-tag {
+      font-size: 10.5px;
+      color: #3e4257;
+      border: 1px solid #181b27;
+      border-radius: 999px;
+      padding: 3px 10px;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 600px) {
+      .prog-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -512,6 +621,9 @@
         </div>
         <div class="logo-text">Oldowan Systems</div>
       </div>
+      <nav class="nav-links">
+        <a href="#programs" class="nav-link">Programs</a>
+      </nav>
     </div>
   </div>
 </header>
@@ -578,6 +690,61 @@
           Small, focused systems to validate ideas before committing large resources.
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="programs">
+  <div class="shell">
+    <div class="sec-label">Programs in Flight</div>
+    <div class="sec-sub">Active initiatives being shaped, tested, and built through Oldowan Systems Inc.</div>
+    <div class="prog-grid">
+
+      <div class="prog-card">
+        <div class="prog-card-top">
+          <div class="prog-card-name">Surrey Signal</div>
+          <span class="prog-status prog-status--build">In build</span>
+        </div>
+        <div class="prog-card-desc">
+          A civic sports platform measuring public demand, identity, community participation, and expansion readiness.
+        </div>
+        <div class="prog-tags">
+          <span class="prog-tag">Civic Platform</span>
+          <span class="prog-tag">Sports Intelligence</span>
+          <span class="prog-tag">Community Data</span>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-card-top">
+          <div class="prog-card-name">PNW</div>
+          <span class="prog-status prog-status--exploratory">Exploratory</span>
+        </div>
+        <div class="prog-card-desc">
+          Pacific Northwest civic systems work focused on regional identity, public engagement, governance ideas, and community infrastructure.
+        </div>
+        <div class="prog-tags">
+          <span class="prog-tag">Civic Systems</span>
+          <span class="prog-tag">Regional Strategy</span>
+          <span class="prog-tag">Public Engagement</span>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-card-top">
+          <div class="prog-card-name">Talmida</div>
+          <span class="prog-status prog-status--concept">Concept / MVP</span>
+        </div>
+        <div class="prog-card-desc">
+          A faith and discipleship product initiative focused on scripture learning, spiritual formation, and clean digital experience.
+        </div>
+        <div class="prog-tags">
+          <span class="prog-tag">Faith Tech</span>
+          <span class="prog-tag">Bible Study</span>
+          <span class="prog-tag">Discipleship UX</span>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -689,7 +856,8 @@
         <a href="mailto:josh@oldowan.systems">josh@oldowan.systems</a>
       </div>
       <div class="footer-meta">
-        Oldowan Systems Inc. &middot; Vancouver, BC &middot; josh@oldowan.systems
+        Oldowan Systems Inc. &middot; Vancouver, BC &middot;
+        <a href="#programs" style="color:#3e4257;">Programs</a>
       </div>
     </div>
   </div>
