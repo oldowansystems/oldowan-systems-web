@@ -157,7 +157,7 @@
 
     select.eq-input {
       cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555b72' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6fa8' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
       padding-right: 36px;
@@ -194,11 +194,15 @@
       border: 1px solid #1e2133;
       border-radius: 8px;
       padding: 9px 16px;
-      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       user-select: none;
     }
 
-    .eq-radio-pill:hover { border-color: #2e3348; color: #9095aa; }
+    .eq-radio-pill:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      color: #9095aa;
+      background: rgba(99, 102, 241, 0.04);
+    }
 
     .eq-radio-pill input[type="radio"] {
       position: absolute;
@@ -208,9 +212,10 @@
     }
 
     .eq-radio-pill.selected {
-      border-color: #3a4a6a;
-      color: #c8d8f8;
-      background: rgba(142, 184, 255, 0.06);
+      border-color: rgba(99, 102, 241, 0.65);
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.1);
     }
 
     /* ── Submit ── */
@@ -224,12 +229,16 @@
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      letter-spacing: 0.02em;
-      transition: opacity 0.15s;
+      letter-spacing: 0.025em;
+      transition: opacity 0.2s ease, box-shadow 0.2s ease;
       margin-top: 4px;
     }
 
-    .eq-submit:hover:not(:disabled) { opacity: 0.88; box-shadow: 0 0 0 4px rgba(99,102,241,0.15); }
+    .eq-submit:hover:not(:disabled) {
+      opacity: 0.92;
+      box-shadow: 0 0 0 4px rgba(99,102,241,0.14), 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .eq-submit:active:not(:disabled) { opacity: 0.82; box-shadow: none; }
     .eq-submit:disabled { opacity: 0.38; cursor: default; }
     .eq-submit:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(129,140,248,0.45); }
 
