@@ -68,38 +68,51 @@
 
     /* ── Hero ── */
     .hero {
-      padding: 80px 0 56px;
+      padding: 100px 0 72px;
       border-bottom: 1px solid #1a1d25;
+      background: radial-gradient(ellipse 80% 60% at 70% -10%, rgba(99,102,241,0.05) 0%, transparent 70%);
     }
 
     .hero-eyebrow {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #555b72;
-      margin-bottom: 20px;
+      letter-spacing: 0.2em;
+      color: rgba(99, 102, 241, 0.65);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: rgba(99, 102, 241, 0.5);
+      flex-shrink: 0;
     }
 
     .hero-title {
-      font-size: 42px;
+      font-size: 50px;
       font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-      max-width: 560px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      max-width: 600px;
       color: #f3f3f3;
     }
 
     .hero-sub {
-      margin-top: 20px;
-      max-width: 520px;
+      margin-top: 24px;
+      max-width: 500px;
       font-size: 15px;
-      line-height: 1.65;
+      line-height: 1.7;
       color: #8d91a3;
     }
 
     /* ── Sections ── */
     .section {
-      padding: 64px 0;
+      padding: 72px 0;
       border-bottom: 1px solid #1a1d25;
     }
 
@@ -110,16 +123,28 @@
     .sec-label {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #555b72;
+      letter-spacing: 0.2em;
+      color: rgba(99, 102, 241, 0.6);
       margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-label::before {
+      content: "";
+      display: block;
+      width: 12px;
+      height: 1px;
+      background: rgba(99, 102, 241, 0.4);
+      flex-shrink: 0;
     }
 
     .sec-sub {
       font-size: 13px;
       color: #6b6f84;
       margin-top: -20px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
     /* ── Cards ── */
@@ -135,6 +160,12 @@
       background: #0b0d14;
       padding: 22px 20px;
       min-height: 120px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.06), 0 4px 16px rgba(0,0,0,0.25);
     }
 
     .card-title {
@@ -170,7 +201,7 @@
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.14em;
-      color: #404460;
+      color: rgba(99, 102, 241, 0.55);
       text-transform: uppercase;
       margin-bottom: 10px;
     }
@@ -216,7 +247,7 @@
       width: 4px;
       height: 4px;
       border-radius: 999px;
-      background: #333748;
+      background: rgba(99, 102, 241, 0.45);
       flex-shrink: 0;
     }
 
@@ -245,10 +276,10 @@
 
     /* ── Responsive ── */
     @media (max-width: 600px) {
-      .hero { padding: 56px 0 40px; }
-      .hero-title { font-size: 30px; }
+      .hero { padding: 64px 0 48px; }
+      .hero-title { font-size: 34px; }
       .hero-sub { font-size: 14px; }
-      .section { padding: 48px 0; }
+      .section { padding: 56px 0; }
       .steps { grid-template-columns: 1fr 1fr; }
     }
 
@@ -280,7 +311,10 @@
       transition: border-color 0.18s;
     }
 
-    .df-card:hover { border-color: #2e3348; }
+    .df-card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.05);
+    }
 
     .df-card-title {
       font-size: 13px;
@@ -349,20 +383,31 @@
     }
 
     .df-enquire-btn {
+      display: inline-block;
       background: #f3f3f3;
       color: #050608;
       border: none;
       border-radius: 8px;
-      padding: 12px 28px;
+      padding: 13px 30px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
       letter-spacing: 0.02em;
-      transition: opacity 0.15s;
+      text-decoration: none;
+      transition: opacity 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .df-enquire-btn:hover { opacity: 0.85; }
+    .df-enquire-btn:hover {
+      opacity: 0.9;
+      box-shadow: 0 0 0 4px rgba(99,102,241,0.18);
+      text-decoration: none;
+    }
+
+    .df-enquire-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(129,140,248,0.45);
+    }
 
     /* ── Enquiry Modal ── */
     .df-modal-overlay {
@@ -515,7 +560,7 @@
       transition: color 0.15s;
     }
 
-    .nav-link:hover { color: #9095aa; text-decoration: none; }
+    .nav-link:hover { color: #a5b4fc; text-decoration: none; }
 
     /* ── Programs in Flight ── */
     .prog-grid {
@@ -535,7 +580,10 @@
       transition: border-color 0.18s;
     }
 
-    .prog-card:hover { border-color: #2a3048; }
+    .prog-card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.06), 0 4px 16px rgba(0,0,0,0.3);
+    }
 
     .prog-card-top {
       display: flex;

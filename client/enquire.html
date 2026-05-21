@@ -76,7 +76,7 @@
       transition: color 0.15s;
     }
 
-    .nav-back:hover { color: #9095aa; text-decoration: none; }
+    .nav-back:hover { color: #a5b4fc; text-decoration: none; }
 
     /* ── Page ── */
     .eq-page { padding: 60px 0 100px; }
@@ -106,10 +106,10 @@
     .eq-section-label {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #3e4257;
+      letter-spacing: 0.18em;
+      color: rgba(99, 102, 241, 0.55);
       padding-bottom: 12px;
-      border-bottom: 1px solid #1a1d25;
+      border-bottom: 1px solid rgba(99, 102, 241, 0.12);
       margin-bottom: 22px;
     }
 
@@ -149,7 +149,10 @@
       appearance: none;
     }
 
-    .eq-input:focus { border-color: #3a3f5c; }
+    .eq-input:focus {
+      border-color: rgba(99, 102, 241, 0.55);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
+    }
     .eq-input::placeholder { color: #2e3248; }
 
     select.eq-input {
@@ -226,8 +229,9 @@
       margin-top: 4px;
     }
 
-    .eq-submit:hover:not(:disabled) { opacity: 0.85; }
+    .eq-submit:hover:not(:disabled) { opacity: 0.88; box-shadow: 0 0 0 4px rgba(99,102,241,0.15); }
     .eq-submit:disabled { opacity: 0.38; cursor: default; }
+    .eq-submit:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(129,140,248,0.45); }
 
     .eq-global-error {
       display: block;
