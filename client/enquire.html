@@ -304,16 +304,32 @@
       justify-content: center;
       background: transparent;
       color: #7a7f95;
-      border: 1px solid #1e2133;
+      border: 1px solid rgba(99, 102, 241, 0.35);
       border-radius: 8px;
       padding: 11px 24px;
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
-      transition: border-color 0.15s, color 0.15s;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
     }
 
-    .eq-email-btn:hover { border-color: #3a3f5c; color: #c8cce0; text-decoration: none; }
+    .eq-email-btn:hover {
+      background: rgba(99, 102, 241, 0.08);
+      border-color: rgba(99, 102, 241, 0.55);
+      color: #a5b4fc;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.12);
+      text-decoration: none;
+    }
+
+    .eq-email-btn:active {
+      opacity: 0.75;
+    }
+
+    .eq-email-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.45);
+    }
 
     .eq-copy-confirm {
       font-size: 12px;
@@ -507,7 +523,7 @@
 
         <div class="eq-brief-actions">
           <button class="eq-copy-btn" id="eqCopyBtn">Copy Brief</button>
-          <a class="eq-email-btn" id="eqEmailBtn" href="#">Email</a>
+          <a class="eq-email-btn" id="eqEmailBtn" href="#">Send</a>
           <span class="eq-copy-confirm" id="eqCopyConfirm">Copied to clipboard</span>
         </div>
 
