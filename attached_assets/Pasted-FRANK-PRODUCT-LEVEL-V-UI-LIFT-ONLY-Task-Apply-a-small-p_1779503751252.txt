@@ -1,0 +1,100 @@
+FRANK — PRODUCT LEVEL V  UI LIFT ONLY
+
+Task:
+Apply a small, production-safe UI enhancement to the existing Oldowan Systems site.
+
+This is NOT a rebuild.
+Do NOT restructure the app.
+Do NOT rewrite the site.
+Do NOT change routes, content architecture, logic, forms, deployment config, or data handling.
+
+Goal:
+Make the current UI feel more Apple-inspired, premium, calm, and product-led with light visual refinements only.
+
+Design direction:
+- Steve Jobs restraint
+- Apple keynote calm
+- subtle MacBook indigo atmosphere
+- premium black/white foundation
+- no neon
+- no SaaS-template overcorrection
+
+Do not change:
+- Oldowan logo
+- core layout
+- copy structure
+- existing sections
+- programs
+- enquiry flow
+- footer email
+- functionality
+
+Allowed changes:
+1. Refine spacing slightly
+2. Improve typography hierarchy
+3. Soften card borders
+4. Reduce purple/indigo text usage
+5. Use indigo only as subtle accent lighting, hover, focus, or micro-detail
+6. Improve button polish
+7. Add very subtle ambient indigo glow in hero/background
+8. Improve card hover states
+9. Improve mobile polish
+10. Improve accessibility contrast where needed
+
+Color guidance:
+Background: #05070A
+Primary text: #F5F5F7
+Secondary text: #8A8A95
+Indigo accent: #5E5CE6
+Indigo glow: rgba(94, 92, 230, 0.14)
+
+Important:
+Do not make headings purple.
+Do not add loud gradients.
+Do not create cyberpunk/glassmorphism overload.
+Do not redesign everything.
+Do not add new dependencies unless absolutely necessary.
+
+Hero:
+Keep current content unless minor copy polish is already isolated and safe.
+Main focus is visual lift, not new messaging.
+
+Cards:
+Keep cards, but make them quieter:
+- softer border opacity
+- slightly larger radius
+- subtle background depth
+- smoother hover
+- less boxed-in feeling
+
+CTA:
+Make Enquire button feel Apple-like:
+- clean white
+- soft rounded corners
+- subtle hover lift
+- no harsh glow
+
+Navigation:
+Small refinement only:
+- cleaner spacing
+- subtle backdrop blur if already supported
+- refined hover state
+
+QA:
+Before finishing, confirm:
+- no layout break
+- mobile still works
+- enquire route still works
+- logo untouched
+- no content loss
+- no deployment config changed
+
+Deliverable:
+Small polished UI lift committed safely.
+
+🔒 Production Sign-Off
+Creative Director: Approved
+Historical Accuracy: Approved
+Brand Tone: Approved
+Legal (AI Recreation Disclosure): Required
+Ready for Production Cut: Yes
