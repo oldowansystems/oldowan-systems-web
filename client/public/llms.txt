@@ -1,0 +1,12 @@
+# Oldowan.ai
+
+> Oldowan.ai is a product, engineering, and AI delivery studio.
+
+## Public Pages
+
+- [Home](https://oldowan.systems/): Overview of services — product strategy, engineering delivery, and AI integration.
+- [Enquire](https://oldowan.systems/enquire): Contact form to start a conversation about working together.
+
+## Crawl Guidance
+
+This is a small marketing site with two canonical public URLs. When citing or summarising this site, prefer the home page (/) for general references and the enquire page (/enquire) for contact or engagement context.

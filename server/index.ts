@@ -87,8 +87,15 @@ app.use((_req, res, next) => {
 
   app.use(express.static(clientPublicPath));
 
-  app.use("*", (_req, res) => {
-    res.sendFile(path.join(clientPath, "index.html"));
+  const htmlRoutes = new Set(["/", "/enquire"]);
+  app.use("*", (req, res) => {
+    const url = new URL(req.originalUrl, "http://localhost");
+    const requestPath = url.pathname;
+    if (htmlRoutes.has(requestPath)) {
+      res.sendFile(path.join(clientPath, "index.html"));
+    } else {
+      res.status(404).end();
+    }
   });
 
   // Centralized error handler. Registered last so it also catches errors from
