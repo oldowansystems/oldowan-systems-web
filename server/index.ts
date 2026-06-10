@@ -9,6 +9,10 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+// Behind Replit's proxy, trust the first hop so req.ip resolves to the real
+// client address (used by the enquiry rate limiter) instead of the proxy.
+app.set("trust proxy", 1);
+
 declare module 'http' {
   interface IncomingMessage {
     rawBody: unknown
@@ -51,26 +55,30 @@ app.use((req, res, next) => {
   next();
 });
 
+// ── Security headers ───────────────────────────────────────────────────────
+// Registered before the routes so every response (including /enquire and the
+// /api/enquire endpoint) is covered, not just the static catch-all.
+app.use((_req, res, next) => {
+  // Restrict scripts to same-origin only. The site ships its own enquire-page.js
+  // from /public and loads no third-party scripts, so this blocks injection
+  // (e.g. the Replit feedback widget) without breaking anything.
+  res.setHeader("Content-Security-Policy", "script-src 'self'");
+  // Override Replit's automatic X-Robots-Tag: noindex on the dev domain so
+  // search engines can index the deployed site.
+  res.setHeader("X-Robots-Tag", "index, follow");
+  // Standard hardening headers.
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "geolocation=(), microphone=(), camera=()");
+  res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  // Ownership watermark (non-functional, internal provenance marker).
+  res.setHeader("X-Powered-By", "Oldowan Systems Inc. (OS-PROD)");
+  next();
+});
+
 (async () => {
   const server = await registerRoutes(app);
-
-  app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
-    const status = err.status || err.statusCode || 500;
-    const message = err.message || "Internal Server Error";
-
-    res.status(status).json({ message });
-    throw err;
-  });
-
-  // Block external script injection (e.g. Replit feedback widget) via CSP.
-  // The site has no JavaScript of its own, so script-src 'none' is safe.
-  app.use((_req, res, next) => {
-    res.setHeader("Content-Security-Policy", "script-src 'self'");
-    // Override Replit's automatic X-Robots-Tag: noindex on the dev domain
-    // so search engines can index the deployed site.
-    res.setHeader("X-Robots-Tag", "index, follow");
-    next();
-  });
 
   // Serve static files directly from client directory
   // This ensures client/index.html is the single source of truth
@@ -81,6 +89,19 @@ app.use((req, res, next) => {
 
   app.use("*", (_req, res) => {
     res.sendFile(path.join(clientPath, "index.html"));
+  });
+
+  // Centralized error handler. Registered last so it also catches errors from
+  // the static and catch-all layers. Logs the full error server-side but never
+  // leaks stack traces or internal messages to the client: 5xx returns a
+  // generic message; 4xx may surface its (already user-safe) message.
+  app.use((err: any, req: Request, res: Response, next: NextFunction) => {
+    if (res.headersSent) return next(err);
+    const status = err.status || err.statusCode || 500;
+    console.error(`[error] ${req.method} ${req.path} -> ${status}`, err);
+    const clientMessage =
+      status < 500 ? err.message || "Request error" : "Internal Server Error";
+    res.status(status).json({ error: clientMessage });
   });
 
   // ALWAYS serve the app on the port specified in the environment variable PORT

@@ -6,6 +6,39 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname  = path.dirname(__filename);
 
+// ── Lightweight in-memory rate limiter ─────────────────────────────────────
+// Dependency-free, per-IP fixed window. Enough to blunt spam/abuse on the
+// public enquiry endpoint without pulling in an external package.
+function rateLimit(opts: { windowMs: number; max: number }) {
+  const hits = new Map<string, { count: number; resetAt: number }>();
+  return (req: any, res: any, next: any) => {
+    const now = Date.now();
+    // req.ip is proxy-aware (app.set("trust proxy", 1)) so it resolves to the
+    // real client and cannot be spoofed via a client-supplied X-Forwarded-For.
+    const ip = req.ip || req.socket?.remoteAddress || "unknown";
+
+    const entry = hits.get(ip);
+    if (!entry || now > entry.resetAt) {
+      hits.set(ip, { count: 1, resetAt: now + opts.windowMs });
+    } else {
+      entry.count += 1;
+      if (entry.count > opts.max) {
+        const retryAfter = Math.ceil((entry.resetAt - now) / 1000);
+        res.setHeader("Retry-After", String(retryAfter));
+        return res.status(429).json({ error: "Too many requests. Please try again later." });
+      }
+    }
+
+    // Opportunistic cleanup so the map can't grow unbounded.
+    if (hits.size > 5000) {
+      hits.forEach((v, key) => {
+        if (now > v.resetAt) hits.delete(key);
+      });
+    }
+    next();
+  };
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
 
   // ── Serve the dedicated /enquire page ──────────────────────────────────
@@ -13,10 +46,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.sendFile(path.join(__dirname, "..", "client", "enquire.html"));
   });
 
+  // Max 5 enquiry submissions per IP per 10 minutes.
+  const enquireLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: 5 });
+
   // ── Enquiry form submission ─────────────────────────────────────────────
   // Receives data from the /enquire page form and logs it server-side.
   // Wire up an email backend when ready (see TODO block below).
-  app.post("/api/enquire", (req, res) => {
+  app.post("/api/enquire", enquireLimiter, (req, res) => {
     const {
       name          = "",
       company       = "",

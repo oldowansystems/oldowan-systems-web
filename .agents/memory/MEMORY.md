@@ -1,0 +1,1 @@
+- [Replit proxy & rate limiting](replit-proxy-rate-limiting.md) — per-IP limiters need `trust proxy`+`req.ip` or XFF is spoofable; header middleware must precede no-next() routes.
